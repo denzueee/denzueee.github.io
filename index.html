@@ -202,13 +202,13 @@
     <div class="detail">
       <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register">github.com/denzueee/modbus-middleware-holding-register</a></p>
       <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints. A web app can read and write holding registers, and even single bits inside them, without learning Modbus. You are welcome, web apps.</p>
-      <ul class="tags"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>pyModbusTCP</li></ul>
+      <ul class="tags"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>PyModbusTCP</li></ul>
       <h4>How It Works</h4>
       <pre class="flow">Browser / web app ──HTTP + JSON──►  Django REST  ──Modbus TCP, port 502──►  Device
                                     (this service)</pre>
       <ol class="plain">
         <li>The web app sends a plain HTTP request with the device address, the register and the bit.</li>
-        <li>Django checks the parameters and opens a Modbus TCP connection to the device with pyModbusTCP.</li>
+        <li>Django checks the parameters and opens a Modbus TCP connection to the device with PyModbusTCP.</li>
         <li>It reads the holding register (function code <code>0x03</code>). A read stops here and answers with the value and the bit.</li>
         <li>A write changes just that bit in the value it read, then writes the whole register back (function code <code>0x06</code>).</li>
         <li>It closes the connection and answers in JSON. A failed connection or a failed read becomes a clear HTTP error instead of a silent timeout.</li>
@@ -266,7 +266,7 @@ POST /modbus/api/write_holding_register</pre>
     <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">Spellcaster Engine</span> <span class="sub">API, web and launcher plumbing</span></span></summary>
     <div class="detail">
       <p class="meta">Live at <a href="https://spellcasterdsp.com">spellcasterdsp.com</a>. The repos are private, so no code links. Here is the short version of what I did in there.</p>
-      <ul class="plain"><li><strong>sce-api:</strong> release by tag and deploy to the server, the CI gate on a self-hosted runner, the API moved to its own host without the <code>/api</code> prefix, and switches for editing the catalog and licenses outside local.</li><li><strong>sce-app:</strong> publish and deploy the web by release tag, and call the API on its new host.</li><li><strong>sce-launcher:</strong> followed the new API paths.</li></ul>
+      <ul class="plain"><li><strong>SCE API:</strong> release by tag and deploy to the server, the CI gate on a self-hosted runner, the API moved to its own host without the <code>/api</code> prefix, and switches for editing the catalog and licenses outside local.</li><li><strong>SCE App:</strong> publish and deploy the web by release tag, and call the API on its new host.</li><li><strong>SCE Launcher:</strong> followed the new API paths.</li></ul>
       <ul class="tags"><li>Rust</li><li>TypeScript</li><li>Docker</li><li>GitHub Actions</li></ul>
     </div>
   </details>
@@ -324,8 +324,8 @@ POST /modbus/api/write_holding_register</pre>
   <ul class="plain">
     <li><strong>Languages:</strong> Python, JavaScript, TypeScript, Rust, PHP, SQL, a little Elixir and Dart</li>
     <li><strong>Frameworks:</strong> Django, Django REST Framework, Flask, Celery, Channels, Express, Angular, Vue.js, React, Vite, Laravel, CodeIgniter, jQuery</li>
-    <li><strong>Data and Research:</strong> pandas, Keras, TensorFlow, OpenCV</li>
-    <li><strong>Databases and Tools:</strong> PostgreSQL, MySQL, MariaDB, Redis, Firebase, Docker, Docker Compose, Git, pytest, ruff</li>
+    <li><strong>Data and Research:</strong> Pandas, Keras, TensorFlow, OpenCV</li>
+    <li><strong>Databases and Tools:</strong> PostgreSQL, MySQL, MariaDB, Redis, Firebase, Docker, Docker Compose, Git, Pytest, Ruff</li>
     <li><strong>Cloud and Delivery:</strong> GitHub Actions, CI/CD, Terraform, Cloudflare, Nginx</li>
     <li><strong>Servers:</strong> RHEL, Ubuntu, CentOS, Windows Server, Nginx, Apache</li>
     <li><strong>Specialties:</strong> REST APIs, WebSockets, middleware integration, Modbus TCP/IP, RBAC, Vtiger CRM customization</li>
