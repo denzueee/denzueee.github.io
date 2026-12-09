@@ -73,6 +73,12 @@
   .lr .ns { font: 11px system-ui, sans-serif; fill: var(--muted); }
   .lr .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
   .lr .head { fill: var(--muted); }
+  details.card > summary.yr { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
+  .head .title { flex: none; max-width: 100%; }
+  .head .sub { flex: 1 1 15rem; }
+  .yr .year { text-align: center; }
+  @media (max-width: 560px) { details.card > summary.yr { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; } }
   .year { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .sub { color: var(--muted); font-size: .92rem; }
   .detail { padding: 0 20px 18px; border-top: 1px solid var(--line); }
@@ -131,7 +137,7 @@
   <h2>Projects</h2>
   <p class="sub">Click one to see the details. They do not bite.</p>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">TESSERACT</span><span class="sub">A desk for US macro releases, with receipts</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">TESSERACT</span> <span class="sub">A desk for US macro releases, with receipts</span></span></summary>
     <div class="detail">
       <p class="meta"><a href="https://tesseract.centarisone.com">tesseract.centarisone.com</a> (sign-in required, sorry, no free samples)</p>
       <p>TESSERACT is an estimator: before each CPI, NFP and PPI release it builds an estimate of the number from public data, locks the estimate before the data drops, and then grades itself on the result. Did the estimate call it, or was it just vibes? Every figure shows its rounding rule and its source, so nothing gets pulled out of a hat. I built the backend, the frontend and the deploy, which means I am also the person it pages when something wobbles.</p>
@@ -185,7 +191,7 @@
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2025</span><span class="title">Building automation over Modbus TCP/IP</span><span class="sub">R&amp;D at Graha Niaga Tatautama, where the building talks back</span></summary>
+    <summary class="yr"><span class="year">2025</span><span class="head"><span class="title">Building automation over Modbus TCP/IP</span> <span class="sub">R&amp;D at Graha Niaga Tatautama, where the building talks back</span></span></summary>
     <div class="detail">
       <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
       <p>An R&amp;D project, and the middleware behind it, that connects a tenant CRM's REST APIs to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
@@ -193,7 +199,7 @@
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2025</span><span class="title">Modbus Middleware</span><span class="sub">Holding registers over HTTP, for people who would rather not speak Modbus</span></summary>
+    <summary class="yr"><span class="year">2025</span><span class="head"><span class="title">Modbus Middleware</span> <span class="sub">Holding registers over HTTP, for people who would rather not speak Modbus</span></span></summary>
     <div class="detail">
       <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register">github.com/denzueee/modbus-middleware-holding-register</a></p>
       <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints. A web app can read and write holding registers, and even single bits inside them, without learning Modbus. You are welcome, web apps.</p>
@@ -226,7 +232,7 @@ POST /modbus/api/write_holding_register</pre>
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2023 to now</span><span class="title">Ultima</span><span class="sub">The whole customer portal, not just one corner</span></summary>
+    <summary class="yr"><span class="year">2023 to now</span><span class="head"><span class="title">Ultima</span> <span class="sub">The whole customer portal, not just one corner</span></span></summary>
     <div class="detail">
       <p class="meta"><a href="https://ultima.lintasarta.co.id">ultima.lintasarta.co.id</a></p>
       <p>Ultima is Lintasarta's customer self-service portal, and I have had my hands in more than one corner of it: incident and service ticketing, network performance and SLA reporting, billing, and role-based user and account management.</p>
@@ -242,7 +248,7 @@ POST /modbus/api/write_holding_register</pre>
   <h2>VOC and Centarisone</h2>
   <p class="sub">All private repos, all from 2026 on. Click to see what I did in there.</p>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">Infra and deploy</span><span class="sub">Terraform, Cloudflare, servers and CI/CD</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">Infra and deploy</span> <span class="sub">Terraform, Cloudflare, servers and CI/CD</span></span></summary>
     <div class="detail">
       <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li>Built a Terraform module for Cloudflare tunnel records, so adding a hostname is a code change and not a click-fest.</li><li>Pointed the Spellcaster Engine production and staging names through the Centarisone tunnel.</li><li>Put together the TESSERACT server stack: Docker Compose, an Nginx virtual host and a Cloudflare tunnel route.</li><li>Built the release-by-tag flow in GitHub Actions: build the image, deploy it, check that it is healthy.</li><li>Looked after monitors and the status page, including a domain move that did not leave it glowing red.</li></ul>
@@ -250,7 +256,7 @@ POST /modbus/api/write_holding_register</pre>
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">Centarisone SSO</span><span class="sub">One front door for TESSERACT</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">Centarisone SSO</span> <span class="sub">One front door for TESSERACT</span></span></summary>
     <div class="detail">
       <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li>Connected TESSERACT to Centarisone SSO over OIDC, so the app stores zero passwords. Fewer secrets, fewer sleepless nights.</li><li>Reads permissions from the token: who may see what.</li><li>Handles redirect URIs and the logout flow, including the day the domain changed.</li></ul>
@@ -258,7 +264,7 @@ POST /modbus/api/write_holding_register</pre>
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">Spellcaster Engine</span><span class="sub">API, web and launcher plumbing</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">Spellcaster Engine</span> <span class="sub">API, web and launcher plumbing</span></span></summary>
     <div class="detail">
       <p class="meta">Live at <a href="https://spellcasterdsp.com">spellcasterdsp.com</a>. The repos are private, so no code links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li><strong>sce-api:</strong> release by tag and deploy to the server, the CI gate on a self-hosted runner, the API moved to its own host without the <code>/api</code> prefix, and switches for editing the catalog and licenses outside local.</li><li><strong>sce-app:</strong> publish and deploy the web by release tag, and call the API on its new host.</li><li><strong>sce-launcher:</strong> followed the new API paths.</li></ul>
@@ -266,7 +272,7 @@ POST /modbus/api/write_holding_register</pre>
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">VOC UI</span><span class="sub">A design system for web apps, because buttons deserve consistency</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">VOC UI</span> <span class="sub">A design system for web apps, because buttons deserve consistency</span></span></summary>
     <div class="detail">
       <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li>Added the app shell, a collapsible sidebar, the app header and the account pill.</li><li>Form components, interactive components, panels, fact lists, badges and cards.</li><li>Dashboard status and metric components, plus marketing blocks (pricing, CTA, theme toggle).</li><li>Rewrote the README and synced the font and icon releases.</li></ul>
@@ -274,7 +280,7 @@ POST /modbus/api/write_holding_register</pre>
     </div>
   </details>
   <details class="card">
-    <summary><span class="year">2026</span><span class="title">VOC Wiki</span><span class="sub">Docs for products and infrastructure, so nobody has to ask me</span></summary>
+    <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">VOC Wiki</span> <span class="sub">Docs for products and infrastructure, so nobody has to ask me</span></span></summary>
     <div class="detail">
       <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li>Wrote the TESSERACT product docs and the dashboard layout parts, including the chart news panel and the collapsible sidebar.</li><li>Kept the UI kit docs current whenever new components landed.</li><li>Released product notes to main.</li></ul>
