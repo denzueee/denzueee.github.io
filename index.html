@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>denzueee · Backend developer portfolio</title>
+<meta name="description" content="Portfolio of denzueee: a Modbus holding register middleware, TESSERACT, and the Ultima Bandwidth on Demand portal.">
+<style>
+  :root {
+    --bg: #fbfbfa; --card: #ffffff; --text: #1b1f23; --muted: #5b6570; --line: #e3e6e8;
+    --accent: #0b6e4f; --accent-soft: #e5f3ee; --code: #f1f3f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1113; --card: #161a1d; --text: #e8ecee; --muted: #9aa6af; --line: #262c31;
+            --accent: #4cc39a; --accent-soft: #14231e; --code: #1d2327; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .links a { margin-right: 16px; font-weight: 500; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 20px 22px; margin: 0 0 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: .8rem; padding: 2px 10px; border-radius: 999px;
+             background: var(--accent-soft); color: var(--accent); }
+  .meta { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+  code, pre { font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--code); border-radius: 6px; }
+  code { padding: 1px 6px; }
+  pre { padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>denzueee</h1>
+    <p class="lead">Backend developer. Python and Django services, APIs, data pipelines and the dashboards that sit on top of them.</p>
+    <p class="links">
+      <a href="https://github.com/denzueee">GitHub</a>
+      <a href="#projects">Projects</a>
+      <a href="#modbus">Modbus holding registers</a>
+    </p>
+  </header>
+
+  <h2 id="projects">Projects</h2>
+
+  <article class="card">
+    <h3>TESSERACT</h3>
+    <p class="meta">Product · <a href="https://tesseract.centarisone.com">tesseract.centarisone.com</a> (sign-in required)</p>
+    <p>A desk for US macro releases. Before each CPI, NFP and PPI release it works out an estimate from public data, locks the forecast ahead of publication, and afterwards scores the call against the first print and the gold market's reaction. Every figure is shown next to its rounding rule and its source, and decisions made before a release are kept apart from results worked out later.</p>
+    <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>OIDC sign-in</li></ul>
+  </article>
+
+  <article class="card">
+    <h3>Ultima · Bandwidth on Demand</h3>
+    <p class="meta">Customer portal · <a href="https://ultima.lintasarta.co.id">ultima.lintasarta.co.id</a></p>
+    <p>The Bandwidth on Demand module of Lintasarta's Ultima portal: a microservice for the limits that govern a service, eligibility checks, customer requests and the automatic scheduling of bandwidth upgrades, with live notifications to the web app.</p>
+    <ul class="tags"><li>Python</li><li>Django REST</li><li>Celery</li><li>Channels / WebSocket</li><li>PostgreSQL</li><li>Angular</li><li>Docker</li></ul>
+  </article>
+
+  <article class="card">
+    <h3>Modbus middleware: holding registers over HTTP</h3>
+    <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register">github.com/denzueee/modbus-middleware-holding-register</a></p>
+    <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints, so a web app can read and write holding registers, and single bits inside them, without speaking Modbus itself. Details below.</p>
+    <ul class="tags"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>pyModbusTCP</li></ul>
+  </article>
+
+  <h2 id="modbus">Modbus holding registers, in short</h2>
+
+  <p>A <strong>holding register</strong> is a 16-bit value in a Modbus device that a client can both read and write. It is the register type most devices use for set points and configuration, as well as for flags packed into the bits of one word.</p>
+
+  <table>
+    <thead><tr><th>Operation</th><th>Function code</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Read holding registers</td><td><code>0x03</code></td><td>Reads one or more consecutive 16-bit registers.</td></tr>
+      <tr><td>Write single register</td><td><code>0x06</code></td><td>Replaces one 16-bit register.</td></tr>
+      <tr><td>Write multiple registers</td><td><code>0x10</code></td><td>Replaces a run of registers in one request.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Addressing.</strong> Documentation often numbers holding registers from <code>40001</code>. On the wire the address is zero-based, so register <code>40001</code> is address <code>0</code>. Check which convention a device manual uses before reading the wrong register.</p>
+
+  <p><strong>Single bits.</strong> A register has 16 bits, numbered 0 to 15 from the least significant. Changing one bit means reading the register, changing that bit, and writing the whole word back:</p>
+  <pre>value = read_holding_register(address)
+bit   = (value &gt;&gt; n) &amp; 1             # read bit n
+value = value |  (1 &lt;&lt; n)             # set bit n
+value = value &amp; ~(1 &lt;&lt; n)            # clear bit n
+write_single_register(address, value)</pre>
+  <p>The read and the write are two requests, so a device that changes the same register in between can lose an update. Keep one writer per register, or write the whole word from a single place.</p>
+
+  <p><strong>The endpoints of the middleware.</strong></p>
+  <pre>GET  /modbus/api/read_holding_register?ip_address=…&amp;register_address=…&amp;bit_address=…
+POST /modbus/api/write_holding_register</pre>
+  <p>The read returns the register's value and the requested bit (<code>address_value</code>, <code>address_value_bit</code>). The write takes <code>ip_address</code>, <code>register_address</code>, <code>bit_address</code> and an optional <code>bit_value</code> (1 sets the bit, 0 clears it, default 1), reads the register, changes that one bit and writes the register back. The Modbus port comes from a device row in the database.</p>
+
+  <footer>
+    <p>Source of this page: <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a></p>
+  </footer>
+</main>
+</body>
+</html>
