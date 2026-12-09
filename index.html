@@ -130,6 +130,22 @@
       <p>TESSERACT is an estimator: before each CPI, NFP and PPI release it builds an estimate of the number from public data, locks the estimate before the data drops, and then grades itself on the result. Did the estimate call it, or was it just vibes? Every figure shows its rounding rule and its source, so nothing gets pulled out of a hat. I built the backend, the frontend and the deploy, which means I am also the person it pages when something wobbles.</p>
       <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>OIDC</li></ul>
 
+      <h4>How the data gets normalized (Docling)</h4>
+      <p>Inputs arrive in every shape imaginable: JSON feeds, RSS, HTML tables, spreadsheets and the occasional PDF that looks like it was typeset in another century. Before any of it gets near an estimate, it is normalized into clean, typed rows. One reader per source does the job, and <a href="https://github.com/docling-project/docling">Docling</a>, an open-source document converter that I run on my own CPU container, reads the very same payload as an independent second opinion.</p>
+      <pre class="flow">publisher payload ──► original bytes stored (evidence)
+        │
+        ├──► direct reader ───────────────┐
+        │                                 ├──► compare ──► clean rows
+        └──► Docling (self-hosted) ───────┘</pre>
+      <ul class="plain">
+        <li><strong>Same numbers:</strong> the reading is confirmed.</li>
+        <li><strong>Direct reader finds nothing:</strong> Docling's reading fills in.</li>
+        <li><strong>The two disagree:</strong> the direct reading stays, and the disagreement is logged as a warning. Docling can never overwrite a good reading.</li>
+        <li><strong>Late, failed or mismatched conversion:</strong> rejected, and a result that has not passed validation is flagged unverified and never used.</li>
+      </ul>
+      <p>Two small workers share the queue: one for the structured sources that live readers are waiting on, one for slow page cross-checks, so a heavy PDF never holds up a number that is needed now. Every payload has a size cap, and live price capture never waits for Docling, so the T+0 to T+60 second window stays untouched.</p>
+      <ul class="tags"><li>Docling</li><li>Docker Compose</li><li>PostgreSQL</li><li>Job queue</li></ul>
+
       <h4>The research behind it (a short excerpt)</h4>
       <p><strong>Question.</strong> Do US macro releases move gold in the first minute, and can a forecast made <em>before</em> publication say which way?</p>
       <p><strong>Method.</strong> Fixed rules run on every CPI, PPI and NFP release since January 2023. Each forecast is locked before the number is published, then scored on one thing only: did gold move the called way between T+0 and T+60 seconds. Size, spread and commission are left out on purpose, so a HIT is a direction and not a profit. When the evidence is thin, the answer is NO ORDER, and that counts too.</p>
