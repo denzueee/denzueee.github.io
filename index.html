@@ -50,7 +50,7 @@
   .bars { list-style: none; margin: 10px 0 4px; padding: 0; }
   .bars li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; margin: 7px 0; font-size: .85rem; }
   .bar { display: flex; height: 24px; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
-  .seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: .75rem; }
+  .seg { display: flex; align-items: center; justify-content: center; min-width: 18px; font-size: .75rem; }
   .s1 { background: var(--c1); color: #fff; }
   .s2 { background: var(--c2); color: #1b1f23; }
   .s3 { background: var(--code); color: var(--muted); }
@@ -118,7 +118,7 @@
 
       <h4>What the record shows: one outcome per release</h4>
       <p>The same fixed rules ran on every CPI, PPI and NFP release since January 2023, and each release ends as exactly one of three outcomes. HIT: the rules made a call and gold moved that way in the 60 seconds after the release. MISS: it went the other way, and misses are shown at full size. NO ORDER: the rules saw no clear call and stayed out, which still counts, so each bar adds up to every scored release.</p>
-      <ul class="bars"><li><b>CPI</b><div class="bar"><span class="seg s1" style="flex:39">39</span><span class="seg s3" style="flex:7">7</span></div></li><li><b>PPI</b><div class="bar"><span class="seg s1" style="flex:32">32</span><span class="seg s2" style="flex:3">3</span><span class="seg s3" style="flex:11">11</span></div></li><li><b>NFP</b><div class="bar"><span class="seg s1" style="flex:39">39</span><span class="seg s2" style="flex:1"></span><span class="seg s3" style="flex:4">4</span></div></li></ul>
+      <ul class="bars"><li><b>CPI</b><div class="bar"><span class="seg s1" style="flex:39">39</span><span class="seg s3" style="flex:7">7</span></div></li><li><b>PPI</b><div class="bar"><span class="seg s1" style="flex:32">32</span><span class="seg s2" style="flex:3">3</span><span class="seg s3" style="flex:11">11</span></div></li><li><b>NFP</b><div class="bar"><span class="seg s1" style="flex:39">39</span><span class="seg s2" style="flex:1">1</span><span class="seg s3" style="flex:4">4</span></div></li></ul>
       <p class="legend keys"><span><i class="sw s1"></i>HIT</span><span><i class="sw s2"></i>MISS</span><span><i class="sw s3"></i>NO ORDER</span></p>
       <p class="legend">Replay, January 2023 to now. A HIT is a direction, not a profit: spread, commission and slippage depend on the account, so they are left out. Three NFP releases on Good Friday are not scored. All of this is replay, and replay is not a forecast record.</p>
 
