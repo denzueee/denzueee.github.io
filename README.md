@@ -1,6 +1,6 @@
 # denzueee.github.io
 
-Portfolio page of [denzueee](https://github.com/denzueee), served by GitHub Pages at
+Portfolio page of Yoga Putra Pratama ([@denzueee](https://github.com/denzueee)), served by GitHub Pages at
 <https://denzueee.github.io>.
 
 It lists four projects and has a short note on Modbus holding registers:
