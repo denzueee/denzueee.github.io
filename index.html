@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga Putra Pratama · Software Developer</title>
-<meta name="description" content="Portofolio Yoga Putra Pratama, Software Developer: TESSERACT, Ultima, otomasi gedung lewat Modbus TCP/IP, dan kontribusi di VOC dan Centarisone.">
+<meta name="description" content="Portfolio of Yoga Putra Pratama, Software Developer: TESSERACT, Ultima, building automation over Modbus TCP/IP, and contributions at VOC and Centarisone.">
 <style>
   :root {
     --bg: #fbfbfa; --card: #ffffff; --text: #1b1f23; --muted: #5b6570; --line: #e3e6e8;
@@ -52,102 +52,102 @@
 <main>
   <header>
     <h1>Yoga Putra Pratama</h1>
-    <p class="lead">Software Developer. Hobinya nulis kode, ngebenerin bug, dan nenangin server yang lagi ngambek.</p>
+    <p class="lead">Software Developer. I write code, fix bugs, and calm down servers that are having a moment.</p>
     <p class="links"><a href="https://github.com/denzueee">GitHub</a></p>
   </header>
 
-  <h2>Proyek</h2>
-  <p class="sub">Klik salah satu biar detailnya muncul.</p>
+  <h2>Projects</h2>
+  <p class="sub">Click one to see the details. They do not bite.</p>
   <details class="card">
-    <summary><span class="title">TESSERACT</span><span class="sub">Meja kerja buat rilis data makro AS</span></summary>
+    <summary><span class="title">TESSERACT</span><span class="sub">A desk for US macro releases, with receipts</span></summary>
     <div class="detail">
-      <p class="meta"><a href="https://tesseract.centarisone.com">tesseract.centarisone.com</a> (harus login)</p>
-      <p>Sebelum CPI, NFP, dan PPI rilis, TESSERACT udah nebak angkanya dari data publik, ngunci tebakannya sebelum data keluar, lalu nilai sendiri hasilnya: nebak beneran atau cuma ngarang bebas. Tiap angka ada aturan pembulatan dan sumbernya, jadi gak ada yang disulap. Gue ngerjain backend, frontend, sampai urusan deploy-nya.</p>
+      <p class="meta"><a href="https://tesseract.centarisone.com">tesseract.centarisone.com</a> (sign-in required, sorry, no free samples)</p>
+      <p>Before each CPI, NFP and PPI release, TESSERACT guesses the number from public data, locks the guess before the data drops, and then grades itself on the result. Did it call it, or was it just vibes? Every figure shows its rounding rule and its source, so nothing gets pulled out of a hat. I built the backend, the frontend and the deploy, which means I am also the person it pages when something wobbles.</p>
       <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>OIDC</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">Ultima</span><span class="sub">Portal pelanggan Lintasarta, bukan cuma satu modul</span></summary>
+    <summary><span class="title">Ultima</span><span class="sub">The whole customer portal, not just one corner</span></summary>
     <div class="detail">
       <p class="meta"><a href="https://ultima.lintasarta.co.id">ultima.lintasarta.co.id</a></p>
-      <p>Ultima itu portal pelanggan Lintasarta, dan gue ikut nyentuh beberapa sisinya, bukan cuma satu pojok:</p>
+      <p>Ultima is Lintasarta's customer portal, and I have had my hands in more than one corner of it:</p>
       <ul class="plain">
-        <li><strong>Bandwidth on Demand (BoD):</strong> service buat ngatur batas layanan, ngecek eligibilitas, nerima pengajuan pelanggan, dan upgrade atau downgrade bandwidth otomatis sesuai jadwal, lengkap dengan notifikasi email dan push.</li>
-        <li><strong>Web app (Angular):</strong> halaman BoD (konfigurasi, pengajuan, dashboard), laporan dan monitoring, persetujuan akun, manajemen role, sampai pengajuan tiket.</li>
-        <li><strong>Keamanan dan kualitas kode:</strong> uji keamanan (pentest) dan laporan kualitas kode dari SonarQube.</li>
+        <li><strong>Bandwidth on Demand (BoD):</strong> a service that sets the limits, checks who is eligible, takes customer requests, and upgrades or downgrades bandwidth on a schedule, all by itself, with email and push notifications. Like a very polite robot butler for your internet speed.</li>
+        <li><strong>The web app (Angular):</strong> the BoD pages (configuration, requests, dashboard), reports and monitoring, account approval, role management and ticket submission.</li>
+        <li><strong>Security and code quality:</strong> penetration testing and SonarQube reports, a.k.a. politely trying to break it before someone impolite does.</li>
       </ul>
       <ul class="tags"><li>Python</li><li>Django REST</li><li>Celery</li><li>WebSocket</li><li>PostgreSQL</li><li>Angular</li><li>Docker</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">Otomasi gedung lewat Modbus TCP/IP</span><span class="sub">R&amp;D, Graha Niaga Tatautama</span></summary>
+    <summary><span class="title">Building automation over Modbus TCP/IP</span><span class="sub">R&amp;D at Graha Niaga Tatautama, where the building talks back</span></summary>
     <div class="detail">
-      <p class="meta">Gedung perkantoran Graha Niaga Tatautama · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
-      <p>Ini proyek R&amp;D buat nyambungin CRM tenant ke sistem building automation gedung, jadi permintaan tenant bisa nyambung langsung ke kontrol gedungnya. Dibangun pakai Django dan ngobrol ke controller gedung lewat Modbus TCP/IP. Kita udah qualified dan dites langsung di gedungnya, bukan cuma jalan di laptop sendiri.</p>
-      <ul class="tags"><li>Python</li><li>Django</li><li>Modbus TCP/IP</li><li>Building Automation</li><li>Integrasi CRM</li></ul>
+      <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
+      <p>An R&amp;D project that connects a tenant CRM to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
+      <ul class="tags"><li>Python</li><li>Django</li><li>Modbus TCP/IP</li><li>Building Automation</li><li>CRM Integration</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">Modbus Middleware</span><span class="sub">Holding register lewat HTTP</span></summary>
+    <summary><span class="title">Modbus Middleware</span><span class="sub">Holding registers over HTTP, for people who would rather not speak Modbus</span></summary>
     <div class="detail">
       <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register">github.com/denzueee/modbus-middleware-holding-register</a></p>
-      <p>Service Django REST kecil yang bikin perangkat Modbus TCP bisa diakses lewat dua endpoint HTTP. Aplikasi web jadi bisa baca dan tulis holding register, bahkan satu bit di dalamnya, tanpa perlu paham Modbus sama sekali.</p>
+      <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints. A web app can read and write holding registers, and even single bits inside them, without learning Modbus. You are welcome, web apps.</p>
       <ul class="tags"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>pyModbusTCP</li></ul>
-      <h4>Endpoint</h4>
+      <h4>Endpoints</h4>
       <pre>GET  /modbus/api/read_holding_register?ip_address=…&amp;register_address=…&amp;bit_address=…
 POST /modbus/api/write_holding_register</pre>
-      <p>Endpoint baca ngasih nilai register dan bit yang diminta. Endpoint tulis nerima <code>ip_address</code>, <code>register_address</code>, <code>bit_address</code>, dan <code>bit_value</code> (opsional: 1 buat nyalain bit, 0 buat matiin, default 1). Dia baca register-nya, ubah satu bit itu, lalu tulis balik.</p>
-      <h4>Holding register, singkatnya</h4>
-      <p>Holding register itu nilai 16-bit yang bisa dibaca dan ditulis klien Modbus. Baca pakai function code <code>0x03</code>, tulis satu register pakai <code>0x06</code>, tulis banyak sekaligus pakai <code>0x10</code>. Di manual sering dinomori mulai <code>40001</code>, padahal di jaringan alamatnya mulai dari nol, jadi <code>40001</code> itu alamat <code>0</code>. Salah hitung satu angka, lo baca register tetangga.</p>
-      <p>Buat ngubah satu bit: baca register, nyalain atau matiin bit-nya, tulis balik satu kata penuh. Itu dua request, jadi pastikan cuma satu penulis per register, biar gak rebutan.</p>
+      <p>The read endpoint returns the register's value and the bit you asked about. The write endpoint takes <code>ip_address</code>, <code>register_address</code>, <code>bit_address</code> and an optional <code>bit_value</code> (1 turns the bit on, 0 turns it off, default 1). It reads the register, flips that one bit, and writes it back.</p>
+      <h4>Holding registers, the short version</h4>
+      <p>A holding register is a 16-bit value that a Modbus client can read and write. Reading uses function code <code>0x03</code>, writing one register uses <code>0x06</code>, and writing a bunch at once uses <code>0x10</code>. Manuals love to number them from <code>40001</code>, but on the wire the address starts at zero, so <code>40001</code> is address <code>0</code>. Get that off by one and you will happily read your neighbour's register.</p>
+      <p>To change one bit: read the register, set or clear the bit, and write the whole word back. That is two requests, so keep one writer per register unless you enjoy a good race condition.</p>
     </div>
   </details>
 
-  <h2>VOC dan Centarisone</h2>
-  <p class="sub">Semuanya repo private. Klik buat lihat gue ngerjain apa aja.</p>
+  <h2>VOC and Centarisone</h2>
+  <p class="sub">All private repos. Click to see what I did in there.</p>
   <details class="card">
-    <summary><span class="title">Infra dan deploy</span><span class="sub">Terraform, Cloudflare, server, dan CI/CD</span></summary>
+    <summary><span class="title">Infra and deploy</span><span class="sub">Terraform, Cloudflare, servers and CI/CD</span></summary>
     <div class="detail">
-      <p class="meta">Repo private, jadi gak ada link. Ini ringkasan gue ngapain aja di dalamnya.</p>
-      <ul class="plain"><li>Bikin modul Terraform buat record tunnel Cloudflare, supaya nambah hostname baru cukup lewat kode.</li><li>Nunjuk nama production dan staging Spellcaster Engine lewat tunnel Centarisone.</li><li>Nyusun stack server TESSERACT: Docker Compose, virtual host Nginx, dan rute tunnel Cloudflare.</li><li>Bikin alur rilis lewat tag di GitHub Actions: build image, deploy, lalu cek kesehatannya.</li><li>Ngurus monitor dan status page, termasuk pindah domain tanpa bikin status page merah.</li></ul>
+      <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
+      <ul class="plain"><li>Built a Terraform module for Cloudflare tunnel records, so adding a hostname is a code change and not a click-fest.</li><li>Pointed the Spellcaster Engine production and staging names through the Centarisone tunnel.</li><li>Put together the TESSERACT server stack: Docker Compose, an Nginx virtual host and a Cloudflare tunnel route.</li><li>Built the release-by-tag flow in GitHub Actions: build the image, deploy it, check that it is healthy.</li><li>Looked after monitors and the status page, including a domain move that did not leave it glowing red.</li></ul>
       <ul class="tags"><li>Terraform</li><li>Cloudflare Tunnel</li><li>Docker Compose</li><li>Nginx</li><li>GitHub Actions</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">Login SSO Centarisone</span><span class="sub">TESSERACT masuk lewat satu pintu</span></summary>
+    <summary><span class="title">Centarisone SSO</span><span class="sub">One front door for TESSERACT</span></summary>
     <div class="detail">
-      <p class="meta">Repo private, jadi gak ada link. Ini ringkasan gue ngapain aja di dalamnya.</p>
-      <ul class="plain"><li>Nyambungin TESSERACT ke SSO Centarisone lewat OIDC, jadi gak ada password sendiri yang disimpen.</li><li>Hak akses diambil dari token: siapa boleh lihat apa.</li><li>Ngatur redirect URI dan alur logout, termasuk saat domain berganti.</li></ul>
-      <ul class="tags"><li>OIDC</li><li>SSO</li><li>Role dan Permission</li></ul>
+      <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
+      <ul class="plain"><li>Connected TESSERACT to Centarisone SSO over OIDC, so the app stores zero passwords. Fewer secrets, fewer sleepless nights.</li><li>Reads permissions from the token: who may see what.</li><li>Handles redirect URIs and the logout flow, including the day the domain changed.</li></ul>
+      <ul class="tags"><li>OIDC</li><li>SSO</li><li>Roles and Permissions</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">Spellcaster Engine</span><span class="sub">API, web, dan launcher</span></summary>
+    <summary><span class="title">Spellcaster Engine</span><span class="sub">API, web and launcher plumbing</span></summary>
     <div class="detail">
-      <p class="meta">Repo private, jadi gak ada link. Ini ringkasan gue ngapain aja di dalamnya.</p>
-      <ul class="plain"><li><strong>sce-api:</strong> alur rilis lewat tag dan deploy ke server, gate CI di runner sendiri, API dipindah ke host sendiri tanpa prefix <code>/api</code>, plus saklar buat edit katalog dan lisensi di luar lokal.</li><li><strong>sce-app:</strong> publish dan deploy web lewat tag rilis, dan manggil API di host barunya.</li><li><strong>sce-launcher:</strong> ngikutin path API baru.</li></ul>
+      <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
+      <ul class="plain"><li><strong>sce-api:</strong> release by tag and deploy to the server, the CI gate on a self-hosted runner, the API moved to its own host without the <code>/api</code> prefix, and switches for editing the catalog and licenses outside local.</li><li><strong>sce-app:</strong> publish and deploy the web by release tag, and call the API on its new host.</li><li><strong>sce-launcher:</strong> followed the new API paths.</li></ul>
       <ul class="tags"><li>Rust</li><li>TypeScript</li><li>Docker</li><li>GitHub Actions</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">VOC UI</span><span class="sub">Design system buat aplikasi web</span></summary>
+    <summary><span class="title">VOC UI</span><span class="sub">A design system for web apps, because buttons deserve consistency</span></summary>
     <div class="detail">
-      <p class="meta">Repo private, jadi gak ada link. Ini ringkasan gue ngapain aja di dalamnya.</p>
-      <ul class="plain"><li>Nambah komponen: app shell, sidebar yang bisa dilipat, header, dan account pill.</li><li>Komponen form, komponen interaktif, panel, fact list, badge, dan card.</li><li>Komponen dashboard buat status dan metrik, plus blok halaman marketing (pricing, CTA, theme toggle).</li><li>Nulis ulang README dan nyinkronin rilis font dan ikon.</li></ul>
+      <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
+      <ul class="plain"><li>Added the app shell, a collapsible sidebar, the app header and the account pill.</li><li>Form components, interactive components, panels, fact lists, badges and cards.</li><li>Dashboard status and metric components, plus marketing blocks (pricing, CTA, theme toggle).</li><li>Rewrote the README and synced the font and icon releases.</li></ul>
       <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Design System</li></ul>
     </div>
   </details>
   <details class="card">
-    <summary><span class="title">VOC Wiki</span><span class="sub">Dokumentasi produk dan infrastruktur</span></summary>
+    <summary><span class="title">VOC Wiki</span><span class="sub">Docs for products and infrastructure, so nobody has to ask me</span></summary>
     <div class="detail">
-      <p class="meta">Repo private, jadi gak ada link. Ini ringkasan gue ngapain aja di dalamnya.</p>
-      <ul class="plain"><li>Nulis dokumentasi produk V-CAM dan bagian layout dashboard-nya, termasuk panel berita chart dan sidebar yang bisa dilipat.</li><li>Memperbarui dokumentasi UI kit setiap komponen baru keluar.</li><li>Ngerilis catatan produk ke main.</li></ul>
-      <ul class="tags"><li>Dokumentasi</li><li>Markdown</li></ul>
+      <p class="meta">Private repos, so no links. Here is the short version of what I did in there.</p>
+      <ul class="plain"><li>Wrote the V-CAM product docs and the dashboard layout parts, including the chart news panel and the collapsible sidebar.</li><li>Kept the UI kit docs current whenever new components landed.</li><li>Released product notes to main.</li></ul>
+      <ul class="tags"><li>Documentation</li><li>Markdown</li></ul>
     </div>
   </details>
 
   <footer>
-    <p>Kode halaman ini ada di <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a>.</p>
+    <p>The source of this page lives at <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a>.</p>
   </footer>
 </main>
 </body>
