@@ -29,7 +29,7 @@
   details.card > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex;
           align-items: baseline; gap: 12px; border-radius: 10px; }
   details.card > summary::-webkit-details-marker { display: none; }
-  details.card > summary::after { content: ""; flex: none; margin-left: auto; align-self: center; width: 8px; height: 8px;
+  details.card > summary::after { content: ""; flex: none; margin-left: auto; align-self: center; margin-top: 0; width: 8px; height: 8px;
           border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg);
           transition: transform .3s cubic-bezier(.3,.7,.2,1), border-color .2s; }
   details.card[open] > summary::after { transform: translateY(2px) rotate(-135deg); border-color: var(--text); }
@@ -73,11 +73,10 @@
   .lr .ns { font: 11px system-ui, sans-serif; fill: var(--muted); }
   .lr .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
   .lr .head { fill: var(--muted); }
-  details.card > summary.yr { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
-  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
-  .head .title { flex: none; max-width: 100%; }
-  .head .sub { flex: 1 1 15rem; }
-  .yr .year { text-align: center; }
+  details.card > summary.yr { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; align-items: start; column-gap: 16px; }
+  .head { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .head .sub { line-height: 1.45; }
+  .yr .year { text-align: center; align-self: start; margin-top: 2px; }
   @media (max-width: 560px) { details.card > summary.yr { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; } }
   .year { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .sub { color: var(--muted); font-size: .92rem; }
