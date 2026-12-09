@@ -67,6 +67,12 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
   .title { font-weight: 600; }
+  .lr { width: 100%; height: auto; display: block; }
+  .lr .node { fill: var(--card); stroke: var(--text); stroke-width: 1.2; }
+  .lr .nt { font: 600 13px system-ui, sans-serif; fill: var(--text); }
+  .lr .ns { font: 11px system-ui, sans-serif; fill: var(--muted); }
+  .lr .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .lr .head { fill: var(--muted); }
   .year { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .sub { color: var(--muted); font-size: .92rem; }
   .detail { padding: 0 20px 18px; border-top: 1px solid var(--line); }
@@ -133,11 +139,7 @@
 
       <h4>How the data gets normalized (Docling)</h4>
       <p>Inputs arrive in every shape imaginable: JSON feeds, RSS, HTML tables, spreadsheets and the occasional PDF that looks like it was typeset in another century. Before any of it gets near an estimate, it is normalized into clean, typed rows. One reader per source does the job, and <a href="https://github.com/docling-project/docling">Docling</a>, an open-source document converter that I run on my own CPU container, reads the very same payload as an independent second opinion.</p>
-      <pre class="flow">publisher payload ──► original bytes stored (evidence)
-        │
-        ├──► direct reader ───────────────┐
-        │                                 ├──► compare ──► clean rows
-        └──► Docling (self-hosted) ───────┘</pre>
+      <figure class="plot" style="margin:10px 0"><svg viewBox="0 0 780 150" role="img" aria-label="Left to right: the publisher payload is stored as original bytes, then read by the direct reader and by Docling in parallel, compared, and turned into clean rows." class="lr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="0" y="52" width="128" height="46" rx="8" class="node"/><text x="64.0" y="73" text-anchor="middle" class="nt">Publisher</text><text x="64.0" y="89" text-anchor="middle" class="ns">payload</text><path d="M128 75 L160 75" class="edge" marker-end="url(#ah)"/><rect x="160" y="52" width="138" height="46" rx="8" class="node"/><text x="229.0" y="73" text-anchor="middle" class="nt">Original bytes</text><text x="229.0" y="89" text-anchor="middle" class="ns">stored as evidence</text><path d="M298 75 L326 36" class="edge" marker-end="url(#ah)"/><path d="M298 75 L326 114" class="edge" marker-end="url(#ah)"/><rect x="326" y="13" width="150" height="46" rx="8" class="node"/><text x="401.0" y="34" text-anchor="middle" class="nt">Direct reader</text><text x="401.0" y="50" text-anchor="middle" class="ns">one per source</text><rect x="326" y="91" width="150" height="46" rx="8" class="node"/><text x="401.0" y="112" text-anchor="middle" class="nt">Docling</text><text x="401.0" y="128" text-anchor="middle" class="ns">self-hosted, CPU</text><path d="M476 36 L508 75" class="edge" marker-end="url(#ah)"/><path d="M476 114 L508 75" class="edge" marker-end="url(#ah)"/><rect x="508" y="52" width="120" height="46" rx="8" class="node"/><text x="568.0" y="79" text-anchor="middle" class="nt">Compare</text><path d="M628 75 L660 75" class="edge" marker-end="url(#ah)"/><rect x="660" y="52" width="120" height="46" rx="8" class="node"/><text x="720.0" y="73" text-anchor="middle" class="nt">Clean rows</text><text x="720.0" y="89" text-anchor="middle" class="ns">typed</text></svg></figure>
       <ul class="plain">
         <li><strong>Same numbers:</strong> the reading is confirmed.</li>
         <li><strong>Direct reader finds nothing:</strong> Docling's reading fills in.</li>
