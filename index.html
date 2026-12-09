@@ -8,11 +8,11 @@
 <style>
   :root {
     --bg: #fbfbfa; --card: #ffffff; --text: #1b1f23; --muted: #5b6570; --line: #e3e6e8;
-    --accent: #0b6e4f; --accent-soft: #e5f3ee; --code: #f1f3f4;
+    --accent: #000000; --accent-soft: #ececec; --code: #f1f3f4;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0e1113; --card: #161a1d; --text: #e8ecee; --muted: #9aa6af; --line: #262c31;
-            --accent: #4cc39a; --accent-soft: #14231e; --code: #1d2327; }
+            --accent: #ffffff; --accent-soft: #232323; --code: #1d2327; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
@@ -45,7 +45,7 @@
   .axis { stroke: var(--line); stroke-width: 1; }
   .fit { stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .6; }
   .dot-against { fill: var(--accent); opacity: .85; }
-  .dot-with { fill: #d9822b; opacity: .85; }
+  .dot-with { fill: none; stroke: var(--text); stroke-width: 1.4; }
   .dot-flat { fill: var(--muted); opacity: .7; }
   .tick { font-size: 9px; fill: var(--muted); font-family: system-ui, sans-serif; }
   .legend { font-size: .82rem; color: var(--muted); }
