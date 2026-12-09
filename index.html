@@ -65,8 +65,8 @@
 <main>
   <header>
     <h1>Yoga Putra Pratama</h1>
-    <p class="lead">Software Developer. I write code, fix bugs, and calm down servers that are having a moment.</p>
-    <p class="links"><a href="https://github.com/denzueee">GitHub</a></p>
+    <p class="lead">Software Developer with 6+ years of full-stack experience. I write code, fix bugs, and calm down servers that are having a moment.</p>
+    <p class="links"><a href="https://github.com/denzueee">GitHub</a><a href="#experience">Experience</a><a href="#skills">Skills</a></p>
   </header>
 
   <h2>Projects</h2>
@@ -96,11 +96,11 @@
     <summary><span class="title">Ultima</span><span class="sub">The whole customer portal, not just one corner</span></summary>
     <div class="detail">
       <p class="meta"><a href="https://ultima.lintasarta.co.id">ultima.lintasarta.co.id</a></p>
-      <p>Ultima is Lintasarta's customer portal, and I have had my hands in more than one corner of it:</p>
+      <p>Ultima is Lintasarta's customer self-service portal, and I have had my hands in more than one corner of it: incident and service ticketing, network performance and SLA reporting, billing, and role-based user and account management.</p>
       <ul class="plain">
-        <li><strong>Bandwidth on Demand (BoD):</strong> a service that sets the limits, checks who is eligible, takes customer requests, and upgrades or downgrades bandwidth on a schedule, all by itself, with email and push notifications. Like a very polite robot butler for your internet speed.</li>
+        <li><strong>Bandwidth on Demand (BwOD):</strong> the upgrade request workflow, a status and health dashboard, role-based access control, and real-time WebSocket notifications. Behind it sits a service that sets the limits, checks who is eligible, and upgrades or downgrades bandwidth on a schedule, with email and push notifications. Like a very polite robot butler for your internet speed.</li>
         <li><strong>The web app (Angular):</strong> the BoD pages (configuration, requests, dashboard), reports and monitoring, account approval, role management and ticket submission.</li>
-        <li><strong>Security and code quality:</strong> penetration testing and SonarQube reports, a.k.a. politely trying to break it before someone impolite does.</li>
+        <li><strong>Security:</strong> fixing the findings of SAST, DAST and penetration tests (access control and authorization, credential exposure, SQL injection, session hardening) to stay compliant with ASVS. That is how you find out what an IDOR really is, usually at 2 a.m.</li>
       </ul>
       <ul class="tags"><li>Python</li><li>Django REST</li><li>Celery</li><li>WebSocket</li><li>PostgreSQL</li><li>Angular</li><li>Docker</li></ul>
     </div>
@@ -109,7 +109,7 @@
     <summary><span class="title">Building automation over Modbus TCP/IP</span><span class="sub">R&amp;D at Graha Niaga Tatautama, where the building talks back</span></summary>
     <div class="detail">
       <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
-      <p>An R&amp;D project that connects a tenant CRM to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
+      <p>An R&amp;D project, and the middleware behind it, that connects a tenant CRM's REST APIs to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
       <ul class="tags"><li>Python</li><li>Django</li><li>Modbus TCP/IP</li><li>Building Automation</li><li>CRM Integration</li></ul>
     </div>
   </details>
@@ -189,6 +189,49 @@ POST /modbus/api/write_holding_register</pre>
       <ul class="tags"><li>Documentation</li><li>Markdown</li></ul>
     </div>
   </details>
+
+  <h2 id="experience">Experience</h2>
+  <p class="sub">Click a company to see what I did there.</p>
+  <details class="card">
+    <summary><span class="title">PT. Lintas Media Danawa</span><span class="sub">Full-Stack Developer · Apr 2023 to now (hybrid)</span></summary>
+    <div class="detail">
+      <ul class="plain"><li>Build and maintain Ultima, the customer self-service portal: ticketing, network performance and SLA reports, billing, and role-based user and account management.</li><li>Build the Bandwidth on Demand client application: upgrade requests, a status and health dashboard, role-based access control and real-time notifications.</li><li>Customize and extend Vtiger CRM modules, so sales and business development spend less time copy-pasting.</li><li>Design and run the middleware that connects CRM REST APIs to Modbus TCP/IP for building automation, such as office automation systems.</li><li>Support deployments and maintenance of client apps (PSA PCA, PMOIS FO Tracking) and manage servers: Nginx, RHEL, Ubuntu and Windows Server.</li><li>Take part in the dev-to-production cycle and fix the SAST, DAST and penetration test findings, to keep Ultima and BwOD ASVS compliant.</li><li>Do R&amp;D and feasibility studies for new projects, including the ones that sound impossible at first.</li></ul>
+    </div>
+  </details>
+  <details class="card">
+    <summary><span class="title">PT. PGN LNG Indonesia</span><span class="sub">Full-Stack Developer · Oct 2023 to Jul 2024 (freelance)</span></summary>
+    <div class="detail">
+      <ul class="plain"><li>Built the REST API interfaces for the HaloMas and Fleedy apps.</li><li>Made the APIs noticeably faster with Laravel and MySQL, on CentOS and Windows Server.</li></ul>
+    </div>
+  </details>
+  <details class="card">
+    <summary><span class="title">Redilabs Sdn. Bhd</span><span class="sub">Lead Full-Stack Developer · Jan 2022 to Apr 2023 (remote)</span></summary>
+    <div class="detail">
+      <ul class="plain"><li>Led the backend team and kept delivery steady and the team talking to each other.</li><li>Tuned the RediPay payment gateway REST API for faster transactions and strict security compliance.</li></ul>
+    </div>
+  </details>
+  <details class="card">
+    <summary><span class="title">PT. Notojoyo Nusantara</span><span class="sub">Full-Stack Developer · Mar to May 2022 (freelance)</span></summary>
+    <div class="detail">
+      <ul class="plain"><li>Maintained Laravel and WordPress sites and kept the security updates coming.</li></ul>
+    </div>
+  </details>
+  <details class="card">
+    <summary><span class="title">PT. Xai Syndicate Internasional</span><span class="sub">Full-Stack Developer · Aug 2020 to Jan 2022 (remote)</span></summary>
+    <div class="detail">
+      <ul class="plain"><li>Built client apps (Legalkeun, Siva and AdHub) with a focus on user experience and speed.</li><li>Created Cyberthreat, a cybersecurity news portal.</li><li>Integrated third-party APIs with Vue.js, Laravel and Django REST Framework.</li></ul>
+    </div>
+  </details>
+
+  <h2 id="skills">Skills</h2>
+  <ul class="plain">
+    <li><strong>Languages:</strong> Python, JavaScript, TypeScript, PHP, SQL</li>
+    <li><strong>Frameworks:</strong> Django, Django REST Framework, Flask, Angular, Vue.js, React, Laravel, CodeIgniter, jQuery</li>
+    <li><strong>Databases and tools:</strong> PostgreSQL, MySQL, MariaDB, Docker, Git, Firebase</li>
+    <li><strong>Servers:</strong> RHEL, Ubuntu, CentOS, Windows Server, Nginx, Apache</li>
+    <li><strong>Specialties:</strong> REST APIs, WebSockets, middleware integration, Modbus TCP/IP, RBAC, CI/CD, Vtiger CRM customization</li>
+    <li><strong>Security and method:</strong> ASVS compliance, SAST and DAST remediation, penetration test fixes</li>
+  </ul>
 
   <footer>
     <p>The source of this page lives at <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a>.</p>
