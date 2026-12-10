@@ -13,7 +13,7 @@ It lists four projects and has a short note on Modbus holding registers:
   <https://github.com/denzueee/modbus-middleware-holding-register>
 
 The page is one static file, `index.html`, plus `assets/scene.js`, built with
-[three.js](https://threejs.org) 0.187.0 (MIT):
+[three.js](https://threejs.org) (MIT):
 
 - **Wide screens** get a 3D tour. The page's own HTML is laid out in a three.js world (cards are real
   HTML placed with the CSS3D renderer), and scrolling moves the camera from stop to stop: projects
@@ -26,6 +26,9 @@ The source is in `src/` (`main.js` picks the mode, `world.js` is the tour, `hero
 hero, `tesseract.js` the shared 4D cube). To rebuild the bundle:
 
 ```sh
-npm install --no-save three@0.187.0 esbuild
+npm install --no-save three esbuild
 npx esbuild src/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=assets/scene.js
 ```
+
+Then set the `?v=` on the `assets/scene.js` script tag in `index.html` to the start of the bundle's
+SHA-256, so a browser never pairs a new page with an old cached bundle.

@@ -7,9 +7,8 @@ import { startWorld } from './world.js';
 
 const root = document.documentElement;
 if (root.classList.contains('three')) {
-  clearTimeout(window.__worldTimer);
   try {
-    startWorld();
+    startWorld({ onFail: startHero });
   } catch (error) {
     console.error(error);
     window.__flat?.();

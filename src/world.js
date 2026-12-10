@@ -56,7 +56,7 @@ function summaryOf(details) {
   return { year: text('.year'), title: text('.title'), sub: text('.sub'), tags };
 }
 
-export function startWorld() {
+export function startWorld({ onFail } = {}) {
   const root = document.documentElement;
   const doc = document.getElementById('doc');
   const stage = document.getElementById('world');
@@ -136,7 +136,7 @@ export function startWorld() {
       info.tags.slice(0, 5).forEach((tag) => tags.append(el('span', 'w-tag', tag)));
       inner.append(tags);
     }
-    inner.append(el('span', 'w-more', 'Open the details'));
+    inner.append(el('span', 'w-more', 'Open the Details'));
     button.append(inner);
     button.addEventListener('click', () => openReader(details));
     button.addEventListener('focus', () => { if (Math.abs(scrollY / STEP - step) > 0.2) go(step); });
@@ -238,17 +238,17 @@ export function startWorld() {
   // Stop 19: the end, the camera pulls back.
   const end = el('div', 'w-end');
   end.append(
-    el('p', 'n', 'End of the tour'),
-    el('p', 't', 'Thanks for scrolling all the way down.'),
+    el('p', 'n', 'End of the Tour'),
+    el('p', 't', 'Thanks for Scrolling All the Way Down'),
   );
   const endLinks = el('p', 'w-end-links');
   const github = el('a', '', 'GitHub');
   github.href = 'https://github.com/denzueee';
-  const source = el('a', '', 'Source of this page');
+  const source = el('a', '', 'Source of This Page');
   source.href = 'https://github.com/denzueee/denzueee.github.io';
-  const plain = el('a', '', 'Plain view');
+  const plain = el('a', '', 'Plain View');
   plain.href = '?flat';
-  const back = el('button', '', 'Back to the top');
+  const back = el('button', '', 'Back to the Top');
   back.type = 'button';
   back.addEventListener('click', () => go(0));
   endLinks.append(github, source, plain, back);
@@ -503,7 +503,26 @@ export function startWorld() {
     }
     hint.style.opacity = String(1 - ramp(0.05, 0.4, progress));
     root.style.setProperty('--tour', String(clamp(progress / 0.8, 0, 1)));
-    requestAnimationFrame(frame);
+  }
+
+  // Any failure, first frame or later, hands over to the plain page instead of leaving a blank tour.
+  function tick(now) {
+    if (!root.classList.contains('three')) return;
+    try {
+      // Behind an open reader the scene is blurred out anyway: hold it still and save the frames.
+      if (reader.open) last = now;
+      else frame(now);
+    } catch (error) {
+      console.error(error);
+      window.__flat?.();
+      onFail?.();
+      return;
+    }
+    if (!stage.classList.contains('ready')) {
+      stage.classList.add('ready');
+      clearTimeout(window.__worldTimer);
+    }
+    requestAnimationFrame(tick);
   }
 
   layout();
@@ -524,7 +543,6 @@ export function startWorld() {
 
   requestAnimationFrame((now) => {
     last = now;
-    frame(now);
-    stage.classList.add('ready');
+    tick(now);
   });
 }
