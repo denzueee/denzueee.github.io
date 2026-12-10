@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga Putra Pratama · Software Developer</title>
 <meta name="description" content="Portfolio of Yoga Putra Pratama, Software Developer: TESSERACT, Ultima, building automation over Modbus TCP/IP, and contributions at VOC and Centarisone.">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #fbfbfa; --card: #ffffff; --text: #1b1f23; --muted: #5b6570; --line: #e3e6e8;
@@ -15,16 +16,57 @@
             --accent: #ffffff; --accent-soft: #232323; --c1: #6aa6ff; --c2: #f0a04b; --code: #1d2327; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--text); counter-reset: sec;
          font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 80px; }
+  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+  /* The three.js scene sits behind the page; without WebGL the page is simply plain. */
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none;
+           opacity: 0; transition: opacity 1.6s ease .2s; }
+  #scene.on { opacity: 1; }
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 5; background: var(--text); opacity: .75;
+              transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .hero { position: relative; min-height: min(92svh, 820px); display: flex; flex-direction: column; justify-content: center;
+          padding: 72px 0 96px; }
+  .eyebrow { font: 500 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em;
+             text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+  .hero h1 { font-size: clamp(2.7rem, 7.4vw, 4.8rem); line-height: .98; letter-spacing: -0.04em; font-weight: 650; margin: 0 0 26px; }
+  .hero h1 span { display: block; }
+  .hero .lead { max-width: 33rem; font-size: 1.06rem; margin: 0 0 28px; }
+  .hero .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .hero .links a { margin: 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+                   font-size: .9rem; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(8px);
+                   transition: border-color .25s, background .25s, color .25s; }
+  .hero .links a:first-child { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .hero .links a:hover { opacity: 1; border-color: var(--text); }
+  .cue { position: absolute; left: 0; bottom: 28px; display: flex; align-items: center; gap: 12px; color: var(--muted);
+         font: 500 .68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase;
+         text-decoration: none; }
+  .cue::before { content: ""; width: 1px; height: 30px; background: currentColor; animation: cue 2.6s cubic-bezier(.6,0,.2,1) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; }
+                   55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .hero > * { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > :nth-child(2) { animation-delay: .08s; } .hero > :nth-child(3) { animation-delay: .18s; }
+  .hero > :nth-child(4) { animation-delay: .28s; } .hero > :nth-child(5) { animation-delay: .6s; }
+  h2 { display: flex; align-items: baseline; gap: 14px; scroll-margin-top: 24px; }
+  h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); color: var(--muted); font: 500 .72rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+               letter-spacing: .12em; }
+  /* Cards are frosted glass over the scene, with a soft light that follows the pointer. */
+  details.card { background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--text) 6%, transparent), transparent 45%),
+                 color-mix(in srgb, var(--card) 88%, transparent);
+                 backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .js :is(main > h2, main > p.sub, main > details.card, main > ul.plain, main > footer) {
+    opacity: 0; translate: 0 18px;
+    transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .3s, transform .3s; }
+  .js :is(main > h2, main > p.sub, main > details.card, main > ul.plain, main > footer).in { opacity: 1; translate: none; }
   h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
   h2 { font-size: 1.15rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   p { margin: 8px 0; }
   a { color: var(--accent); }
   .lead { color: var(--muted); margin: 0 0 20px; }
   .links a { margin-right: 16px; font-weight: 500; }
-  details.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  details.card { border: 1px solid var(--line); border-radius: 10px;
           margin: 0 0 12px; }
   details.card > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex;
           align-items: baseline; gap: 12px; border-radius: 10px; }
@@ -45,10 +87,6 @@
           transition: block-size .4s cubic-bezier(.3,.7,.2,1), opacity .3s ease, content-visibility .4s allow-discrete; }
   details.card[open]::details-content { block-size: auto; opacity: 1; }
   details.card[open] > .detail { animation: rise .45s cubic-bezier(.3,.7,.2,1) both; }
-  main > details.card, header, h2 { animation: rise .6s cubic-bezier(.3,.7,.2,1) both; }
-  main > details.card:nth-of-type(2) { animation-delay: .05s; } main > details.card:nth-of-type(3) { animation-delay: .1s; }
-  main > details.card:nth-of-type(4) { animation-delay: .15s; } main > details.card:nth-of-type(5) { animation-delay: .2s; }
-  main > details.card:nth-of-type(6) { animation-delay: .25s; }
   details[open] .bar { animation: sweep .9s cubic-bezier(.2,.7,.2,1) .15s both; }
   details[open] .colbar { transform-origin: bottom; animation: lift .8s cubic-bezier(.2,.7,.2,1) .15s both; }
   details[open] .curve { stroke-dasharray: 1; animation: draw 1.4s ease-out .2s both; }
@@ -73,6 +111,12 @@
   .lr .ns { font: 11px system-ui, sans-serif; fill: var(--muted); }
   .lr .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
   .lr .head { fill: var(--muted); }
+  .lr .el { font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; fill: var(--muted); }
+  .lr .back { stroke-dasharray: 4 4; }
+  figure:has(> .lr) { overflow-x: auto; }
+  .lr { min-width: 600px; }
+  details[open] .lr .st { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
+  details[open] .lr .go { stroke-dasharray: 1; animation: draw .7s ease-out both; animation-delay: calc(var(--i) * 140ms + 160ms); }
   details.card > summary.yr { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; align-items: start; column-gap: 16px; }
   .head { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .head .sub { line-height: 1.45; }
@@ -113,7 +157,6 @@
   .curve { fill: none; stroke: var(--c1); stroke-width: 2.2; }
   .tick { font-size: 9px; fill: var(--muted); font-family: system-ui, sans-serif; }
   .legend { font-size: .82rem; color: var(--muted); }
-  .flow { white-space: pre; }
   .detail h4 { font-size: .95rem; margin: 18px 0 4px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
   .tags li { font-size: .8rem; padding: 2px 10px; border-radius: 999px;
@@ -126,14 +169,18 @@
 </style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
 <main>
-  <header>
-    <h1>Yoga Putra Pratama</h1>
+  <header class="hero">
+    <p class="eyebrow">Software Developer · Full Stack · Data Research</p>
+    <h1><span>Yoga Putra</span> <span>Pratama</span></h1>
     <p class="lead">Software Developer with 6+ years of full-stack experience. I do software engineering and data research: I write code, fix bugs, run research replays on market data, and calm down servers that are having a moment.</p>
-    <p class="links"><a href="https://github.com/denzueee">GitHub</a><a href="#experience">Experience</a><a href="#skills">Skills</a></p>
+    <p class="links"><a href="https://github.com/denzueee">GitHub</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></p>
+    <a class="cue" href="#projects">Scroll</a>
   </header>
 
-  <h2>Projects</h2>
+  <h2 id="projects">Projects</h2>
   <p class="sub">Click one to see the details. They do not bite.</p>
   <details class="card">
     <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">TESSERACT</span> <span class="sub">A desk for US macro releases, with receipts</span></span></summary>
@@ -194,6 +241,7 @@
     <div class="detail">
       <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
       <p>An R&amp;D project, and the middleware behind it, that connects a tenant CRM's REST APIs to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
+      <figure class="plot" style="margin:10px 0"><svg viewBox="0 0 780 90" role="img" aria-label="Left to right: a tenant's request in the CRM goes over the CRM's REST API to the Django middleware, which sends it over Modbus TCP/IP to the building's automation controls." class="lr"><defs><marker id="ah-ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><g class="st" style="--i:0"><rect x="0" y="17" width="170" height="56" rx="8" class="node"/><text x="85" y="41" text-anchor="middle" class="nt">Tenant CRM</text><text x="85" y="58" text-anchor="middle" class="ns">a tenant's request</text></g><g class="st" style="--i:1"><path d="M170 45 L305 45" class="edge go" pathLength="1" marker-end="url(#ah-ba)"/><text x="237.5" y="37" text-anchor="middle" class="el">REST API</text></g><g class="st" style="--i:2"><rect x="305" y="17" width="170" height="56" rx="8" class="node"/><text x="390" y="41" text-anchor="middle" class="nt">Middleware</text><text x="390" y="58" text-anchor="middle" class="ns">Django</text></g><g class="st" style="--i:3"><path d="M475 45 L610 45" class="edge go" pathLength="1" marker-end="url(#ah-ba)"/><text x="542.5" y="37" text-anchor="middle" class="el">Modbus TCP/IP</text></g><g class="st" style="--i:4"><rect x="610" y="17" width="170" height="56" rx="8" class="node"/><text x="695" y="41" text-anchor="middle" class="nt">Building controls</text><text x="695" y="58" text-anchor="middle" class="ns">automation system</text></g></svg></figure>
       <ul class="tags"><li>Python</li><li>Django</li><li>Modbus TCP/IP</li><li>Building Automation</li><li>CRM Integration</li></ul>
     </div>
   </details>
@@ -204,8 +252,7 @@
       <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints. A web app can read and write holding registers, and even single bits inside them, without learning Modbus. You are welcome, web apps.</p>
       <ul class="tags"><li>Python</li><li>Django 4.2</li><li>Django REST Framework</li><li>PyModbusTCP</li></ul>
       <h4>How It Works</h4>
-      <pre class="flow">Browser / web app ──HTTP + JSON──►  Django REST  ──Modbus TCP, port 502──►  Device
-                                    (this service)</pre>
+      <figure class="plot" style="margin:10px 0"><svg viewBox="0 0 780 100" role="img" aria-label="Left to right: the web app sends HTTP and JSON to the Django REST service, which talks Modbus TCP on port 502 to the device. The register value comes back to the service, and a JSON answer goes back to the web app." class="lr"><defs><marker id="ah-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><g class="st" style="--i:0"><rect x="0" y="22" width="150" height="56" rx="8" class="node"/><text x="75" y="46" text-anchor="middle" class="nt">Web app</text><text x="75" y="63" text-anchor="middle" class="ns">browser</text></g><g class="st" style="--i:1"><path d="M150 40 L310 40" class="edge go" pathLength="1" marker-end="url(#ah-mb)"/><text x="230" y="32" text-anchor="middle" class="el">HTTP + JSON</text><path d="M310 60 L150 60" class="edge back" marker-end="url(#ah-mb)"/><text x="230" y="78" text-anchor="middle" class="el">JSON answer</text></g><g class="st" style="--i:2"><rect x="310" y="22" width="160" height="56" rx="8" class="node"/><text x="390" y="46" text-anchor="middle" class="nt">Django REST</text><text x="390" y="63" text-anchor="middle" class="ns">this service</text></g><g class="st" style="--i:3"><path d="M470 40 L630 40" class="edge go" pathLength="1" marker-end="url(#ah-mb)"/><text x="550" y="32" text-anchor="middle" class="el">Modbus TCP, port 502</text><path d="M630 60 L470 60" class="edge back" marker-end="url(#ah-mb)"/><text x="550" y="78" text-anchor="middle" class="el">register value</text></g><g class="st" style="--i:4"><rect x="630" y="22" width="150" height="56" rx="8" class="node"/><text x="705" y="46" text-anchor="middle" class="nt">Device</text><text x="705" y="63" text-anchor="middle" class="ns">holding registers</text></g></svg></figure>
       <ol class="plain">
         <li>The web app sends a plain HTTP request with the device address, the register and the bit.</li>
         <li>Django checks the parameters and opens a Modbus TCP connection to the device with PyModbusTCP.</li>
@@ -336,5 +383,38 @@ POST /modbus/api/write_holding_register</pre>
     <p>The source of this page lives at <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a>.</p>
   </footer>
 </main>
+<script>
+(() => {
+  const root = document.documentElement;
+  const items = document.querySelectorAll('main > h2, main > p.sub, main > details.card, main > ul.plain, main > footer');
+  const show = (el) => el.classList.add('in');
+  try {
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) { show(entry.target); seen.unobserve(entry.target); }
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => seen.observe(el));
+  } catch {
+    items.forEach(show);
+  }
+  // Opening a card from a link or a search should never leave it hidden.
+  addEventListener('hashchange', () => items.forEach(show));
+  document.querySelectorAll('details.card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      card.style.setProperty('--my', `${event.clientY - box.top}px`);
+    });
+  });
+  const bar = document.querySelector('.progress');
+  const progress = () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
+  };
+  addEventListener('scroll', progress, { passive: true });
+  addEventListener('resize', progress);
+  progress();
+})();
+</script>
+<script type="module" src="assets/scene.js"></script>
 </body>
 </html>
