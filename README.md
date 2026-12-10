@@ -12,13 +12,20 @@ It lists four projects and has a short note on Modbus holding registers:
 - **Modbus middleware, holding registers over HTTP**:
   <https://github.com/denzueee/modbus-middleware-holding-register>
 
-The page is one static file, `index.html`, plus `assets/scene.js`: the hero scene, a tesseract drawn
-with [three.js](https://threejs.org) 0.187.0 (MIT). The page reads fine without it, and the scene
-stands still for people who prefer less motion.
+The page is one static file, `index.html`, plus `assets/scene.js`, built with
+[three.js](https://threejs.org) 0.187.0 (MIT):
 
-The scene's source is `src/scene.js`. To rebuild the bundle:
+- **Wide screens** get a 3D tour. The page's own HTML is laid out in a three.js world (cards are real
+  HTML placed with the CSS3D renderer), and scrolling moves the camera from stop to stop: projects
+  along a path, VOC and Centarisone on a turning ring, experience on a timeline, skills on a sphere.
+  A card opens its full story in a reader.
+- **Phones, reduced motion, no WebGL or `?flat`** get the plain page with a quiet tesseract behind
+  the hero. The plain page is also what the tour reads its content from, so both always agree.
+
+The source is in `src/` (`main.js` picks the mode, `world.js` is the tour, `hero.js` the plain
+hero, `tesseract.js` the shared 4D cube). To rebuild the bundle:
 
 ```sh
 npm install --no-save three@0.187.0 esbuild
-npx esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=assets/scene.js
+npx esbuild src/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=assets/scene.js
 ```

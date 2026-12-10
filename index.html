@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoga Putra Pratama · Software Developer</title>
 <meta name="description" content="Portfolio of Yoga Putra Pratama, Software Developer: TESSERACT, Ultima, building automation over Modbus TCP/IP, and contributions at VOC and Centarisone.">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+// Wide screens that allow motion and have WebGL get the 3D tour; everything else, or ?flat, gets the
+// plain page. If the tour has not started after a few seconds, the plain page takes over.
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  const wide = matchMedia('(min-width: 900px) and (min-height: 560px)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!wide || calm || /[?&]flat\b/.test(location.search)) return;
+  try {
+    const probe = document.createElement('canvas');
+    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
+  } catch { return; }
+  root.classList.add('three');
+  window.__flat = () => root.classList.remove('three');
+  window.__worldTimer = setTimeout(window.__flat, 9000);
+})();
+</script>
 <style>
   :root {
     --bg: #fbfbfa; --card: #ffffff; --text: #1b1f23; --muted: #5b6570; --line: #e3e6e8;
@@ -87,12 +104,12 @@
           transition: block-size .4s cubic-bezier(.3,.7,.2,1), opacity .3s ease, content-visibility .4s allow-discrete; }
   details.card[open]::details-content { block-size: auto; opacity: 1; }
   details.card[open] > .detail { animation: rise .45s cubic-bezier(.3,.7,.2,1) both; }
-  details[open] .bar { animation: sweep .9s cubic-bezier(.2,.7,.2,1) .15s both; }
-  details[open] .colbar { transform-origin: bottom; animation: lift .8s cubic-bezier(.2,.7,.2,1) .15s both; }
-  details[open] .curve { stroke-dasharray: 1; animation: draw 1.4s ease-out .2s both; }
-  details[open] .plots circle { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
-  details[open] .plots circle:nth-child(3n) { animation-delay: .15s; } details[open] .plots circle:nth-child(3n+1) { animation-delay: .3s; }
-  details[open] .plots circle:nth-child(3n+2) { animation-delay: .45s; }
+  :is(details[open], .reader[open]) .bar { animation: sweep .9s cubic-bezier(.2,.7,.2,1) .15s both; }
+  :is(details[open], .reader[open]) .colbar { transform-origin: bottom; animation: lift .8s cubic-bezier(.2,.7,.2,1) .15s both; }
+  :is(details[open], .reader[open]) .curve { stroke-dasharray: 1; animation: draw 1.4s ease-out .2s both; }
+  :is(details[open], .reader[open]) .plots circle { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
+  :is(details[open], .reader[open]) .plots circle:nth-child(3n) { animation-delay: .15s; } :is(details[open], .reader[open]) .plots circle:nth-child(3n+1) { animation-delay: .3s; }
+  :is(details[open], .reader[open]) .plots circle:nth-child(3n+2) { animation-delay: .45s; }
   .tags li { transition: transform .2s, background .2s; } .tags li:hover { transform: translateY(-2px); }
   a { text-underline-offset: 3px; transition: opacity .2s; } a:hover { opacity: .7; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -115,8 +132,8 @@
   .lr .back { stroke-dasharray: 4 4; }
   figure:has(> .lr) { overflow-x: auto; }
   .lr { min-width: 600px; }
-  details[open] .lr .st { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
-  details[open] .lr .go { stroke-dasharray: 1; animation: draw .7s ease-out both; animation-delay: calc(var(--i) * 140ms + 160ms); }
+  :is(details[open], .reader[open]) .lr .st { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
+  :is(details[open], .reader[open]) .lr .go { stroke-dasharray: 1; animation: draw .7s ease-out both; animation-delay: calc(var(--i) * 140ms + 160ms); }
   details.card > summary.yr { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; align-items: start; column-gap: 16px; }
   .head { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .head .sub { line-height: 1.45; }
@@ -166,12 +183,140 @@
   code { padding: 1px 6px; }
   pre { padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
   footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+
+  /* ---------- The 3D tour (html.three): the plain page hides, the world takes over. ---------- */
+  #world, .w-top, .hud, #spacer { display: none; }
+  html.three #doc, html.three #scene { display: none; }
+  html.three { scroll-snap-type: y proximity; }
+  html.three #world { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  html.three #world > canvas, .w-css { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #world > canvas, .w-css { opacity: 0; transition: opacity 1.4s ease; }
+  #world.ready > canvas, #world.ready .w-css { opacity: 1; }
+  .w-css { pointer-events: none; }
+  html.three #spacer { display: block; position: relative; }
+  #spacer .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+  .w-loading { position: absolute; inset: 0; margin: auto; height: 1em; text-align: center; color: var(--muted);
+               font: 500 .7rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase;
+               animation: breathe 1.6s ease-in-out infinite; transition: opacity .6s; }
+  #world.ready .w-loading { opacity: 0; animation: none; }
+  @keyframes breathe { 50% { opacity: .35; } }
+  .w-hint { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+            color: var(--muted); font: 500 .66rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; }
+  .w-hint::after { content: ""; width: 1px; height: 34px; background: currentColor; animation: cue 2.6s cubic-bezier(.6,0,.2,1) infinite; }
+  #world:not(.ready) .w-hint { visibility: hidden; }
+
+  html.three .w-top { position: fixed; z-index: 4; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+                      padding: 22px 32px; font: 500 .7rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .w-top a { color: var(--muted); text-decoration: none; transition: color .25s; }
+  .w-top a:hover { color: var(--text); opacity: 1; }
+  .w-name { opacity: var(--tour, 0); }
+  .w-top-links { display: flex; gap: 24px; }
+
+  html.three .hud { position: fixed; z-index: 4; left: 32px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 16px; }
+  .hud button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--muted);
+                font: 500 .66rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; transition: color .3s; }
+  .hud button::before { content: ""; width: 14px; height: 1px; background: currentColor; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .hud .l { opacity: 0; translate: -6px 0; transition: opacity .4s, translate .4s; white-space: nowrap; }
+  .hud button:hover, .hud button[aria-current] { color: var(--text); }
+  .hud button[aria-current]::before { width: 40px; }
+  .hud button:hover .l, .hud button[aria-current] .l, .hud:focus-within .l { opacity: 1; translate: none; }
+  .hud button:focus-visible { outline: 1px solid var(--text); outline-offset: 6px; }
+
+  /* Things placed in 3D. Sizes are CSS pixels at the distance the camera reads them from. */
+  .w-hero, .w-end, .w-card { pointer-events: auto; }
+  .w-hero.hero { width: 760px; min-height: 0; padding: 0; display: block; }
+  .w-chapter, .w-skills { width: 720px; pointer-events: none; }
+  .w-chapter .n, .w-skills .n { display: block; color: var(--muted); margin-bottom: 18px;
+                                font: 500 .78rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .2em; }
+  .w-chapter .t, .w-skills .t { display: block; margin: 0; padding: 0; border: 0; font-size: 5.2rem; line-height: .95; letter-spacing: -.045em; font-weight: 650; }
+  .w-chapter .t::before, .w-skills .t::before { content: none; }
+  .w-chapter .s { color: var(--muted); margin: 22px 0 0; font-size: 1.06rem; max-width: 30rem; }
+  .w-skills { width: 560px; }
+  .w-skills .t { font-size: 3.6rem; margin-bottom: 26px; }
+  .w-list { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 10px 18px; font-size: .9rem; line-height: 1.45; }
+  .w-list dt { color: var(--muted); font: 500 .66rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .w-list dd { margin: 0; }
+  .w-word { color: var(--text); white-space: nowrap; font: 500 13px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .02em; pointer-events: none; }
+
+  .w-card { all: unset; pointer-events: auto; box-sizing: border-box; display: block; width: 470px; cursor: pointer; text-align: left; color: var(--text); font: inherit; }
+  .w-card .w-in { display: block; padding: 26px 28px 22px; border: 1px solid var(--line); border-radius: 18px;
+                  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), color-mix(in srgb, var(--text) 7%, transparent), transparent 55%), var(--card);
+                  box-shadow: 0 40px 80px -50px rgba(0,0,0,.55);
+                  transition: border-color .35s, transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s; }
+  .w-card:hover .w-in, .w-card:focus-visible .w-in { border-color: var(--text); transform: translateY(-8px); box-shadow: 0 60px 90px -50px rgba(0,0,0,.6); }
+  .w-card:focus-visible { outline: none; }
+  .w-card:focus-visible .w-in { outline: 2px solid var(--text); outline-offset: 5px; }
+  .w-back-hidden { backface-visibility: hidden; }
+  .w-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .w-idx, .w-kind { color: var(--muted); font: 500 .68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .w-title { display: block; font-size: 1.6rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.12; }
+  .w-sub { display: block; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .w-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .w-tag { font-size: .76rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); }
+  .w-more { display: flex; align-items: center; gap: 12px; margin-top: 22px; color: var(--muted); transition: color .3s;
+            font: 500 .66rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; }
+  .w-more::after { content: ""; flex: 1; height: 1px; background: var(--line); transform-origin: left; transition: background .35s, transform .55s cubic-bezier(.2,.7,.2,1); }
+  .w-card:hover .w-more, .w-card:focus-visible .w-more { color: var(--text); }
+  .w-card:hover .w-more::after { background: var(--text); }
+
+  .w-end { width: 760px; text-align: center; }
+  .w-end .n { margin: 0 0 14px; color: var(--muted); font: 500 .7rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; }
+  .w-end .t { margin: 0 0 26px; font-size: 2.4rem; font-weight: 650; letter-spacing: -.035em; line-height: 1.05; }
+  .w-end-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .w-end-links a, .w-end-links button { all: unset; cursor: pointer; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem;
+                                        background: var(--card); transition: border-color .25s; }
+  .w-end-links a:hover, .w-end-links button:hover { border-color: var(--text); opacity: 1; }
+  .w-end-links :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  /* The reader: a card's full story slides in from the right. */
+  dialog.reader { position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line);
+                  width: min(800px, 94vw); max-width: none; height: 100dvh; max-height: none; overflow: auto; overscroll-behavior: contain;
+                  background: var(--bg); color: var(--text); box-shadow: -40px 0 80px -60px rgba(0,0,0,.6); }
+  dialog.reader[open] { animation: slide-in .6s cubic-bezier(.2,.7,.2,1) both; }
+  dialog.reader::backdrop { background: color-mix(in srgb, var(--bg) 50%, transparent); backdrop-filter: blur(5px); }
+  @keyframes slide-in { from { translate: 80px 0; opacity: 0; } to { translate: none; opacity: 1; } }
+  .reader-inner { padding: 0 48px 72px; }
+  .reader-head { position: sticky; top: 0; z-index: 1; display: flex; gap: 24px; align-items: flex-start; justify-content: space-between;
+                 padding: 36px 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .r-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+  .r-title { margin: 0; padding: 0; border: 0; display: block; font-size: 2rem; letter-spacing: -.03em; line-height: 1.1; }
+  .r-title::before { content: none; }
+  .r-sub { margin: 0; color: var(--muted); }
+  .reader-close { all: unset; cursor: pointer; flex: none; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+                  font: 500 .68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; transition: color .25s, border-color .25s; }
+  .reader-close:hover, .reader-close:focus-visible { color: var(--text); border-color: var(--text); }
+  .reader .detail { padding: 0; border: 0; }
+  .reader .detail > :first-child { margin-top: 0; }
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
+<div id="world">
+  <canvas aria-hidden="true"></canvas>
+  <p class="w-loading" aria-hidden="true">Unfolding the fourth dimension</p>
+  <p class="w-hint" aria-hidden="true">Scroll to travel</p>
+</div>
+<header class="w-top">
+  <a class="w-name" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Yoga Putra Pratama</a>
+  <span class="w-top-links"><a href="?flat">Plain view</a><a href="https://github.com/denzueee">GitHub</a></span>
+</header>
+<nav class="hud" aria-label="Chapters"></nav>
+<div id="spacer" aria-hidden="true"></div>
+<dialog id="reader" class="reader" aria-labelledby="reader-title">
+  <div class="reader-inner">
+    <div class="reader-head">
+      <div class="r-text">
+        <span class="year r-year"></span>
+        <h2 class="r-title" id="reader-title"></h2>
+        <p class="r-sub"></p>
+      </div>
+      <button type="button" class="reader-close">Close</button>
+    </div>
+    <div class="reader-body"></div>
+  </div>
+</dialog>
 <div class="progress" aria-hidden="true"></div>
-<main>
+<main id="doc">
   <header class="hero">
     <p class="eyebrow">Software Developer · Full Stack · Data Research</p>
     <h1><span>Yoga Putra</span> <span>Pratama</span></h1>

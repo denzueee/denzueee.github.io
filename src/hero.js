@@ -1,7 +1,6 @@
-// The hero scene: a tesseract (a 4D cube) turning slowly above a quiet field of dots.
-// Black and white only, it follows the page's light or dark theme, it eases with the
-// pointer and the scroll, and it stands still for people who prefer less motion.
-// Build: esbuild src/scene.js --bundle --minify --format=esm --outfile=assets/scene.js
+// The plain page's hero scene: a tesseract (a 4D cube) turning slowly above a quiet field of
+// dots. It runs on phones, without the 3D tour, and for people who prefer less motion, where it
+// stands still. Black and white only, it follows the page's light or dark theme.
 import {
   BufferAttribute,
   BufferGeometry,
@@ -17,13 +16,14 @@ import {
   WebGLRenderer,
 } from 'three';
 
-const canvas = document.getElementById('scene');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const darkScheme = matchMedia('(prefers-color-scheme: dark)');
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const ease = (t) => t * t * (3 - 2 * t);
 
-function start() {
+export function startHero() {
+  const canvas = document.getElementById('scene');
+  if (!canvas) return;
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -240,5 +240,3 @@ function start() {
   canvas.classList.add('on');
   requestAnimationFrame(frame);
 }
-
-start();
