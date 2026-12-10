@@ -248,6 +248,10 @@ export function startWorld({ onFail } = {}) {
   source.href = 'https://github.com/denzueee/denzueee.github.io';
   const plain = el('a', '', 'Plain View');
   plain.href = '?flat';
+  for (const link of [github, source]) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
   const back = el('button', '', 'Back to the Top');
   back.type = 'button';
   back.addEventListener('click', () => go(0));

@@ -332,7 +332,7 @@
 </div>
 <header class="w-top">
   <a class="w-name" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">Yoga Putra Pratama</a>
-  <span class="w-top-links"><a href="?flat">Plain View</a><a href="https://github.com/denzueee">GitHub</a></span>
+  <span class="w-top-links"><a href="?flat">Plain View</a><a href="https://github.com/denzueee" target="_blank" rel="noopener noreferrer">GitHub</a></span>
 </header>
 <nav class="hud" aria-label="Chapters"></nav>
 <div id="spacer" aria-hidden="true"></div>
@@ -355,7 +355,7 @@
     <p class="eyebrow">Software Developer · Full Stack · Data Research</p>
     <h1><span>Yoga Putra</span> <span>Pratama</span></h1>
     <p class="lead">Software Developer with 6+ years of full-stack experience. I do software engineering and data research: I write code, fix bugs, run research replays on market data, and calm down servers that are having a moment.</p>
-    <p class="links"><a href="https://github.com/denzueee">GitHub</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></p>
+    <p class="links"><a href="https://github.com/denzueee" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></p>
     <a class="cue" href="#projects">Scroll</a>
   </header>
 
@@ -364,12 +364,12 @@
   <details class="card">
     <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">TESSERACT</span> <span class="sub">A desk for US macro releases, with receipts</span></span></summary>
     <div class="detail">
-      <p class="meta"><a href="https://tesseract.centarisone.com">tesseract.centarisone.com</a> (sign-in required, sorry, no free samples)</p>
+      <p class="meta"><a href="https://tesseract.centarisone.com" target="_blank" rel="noopener noreferrer">tesseract.centarisone.com</a> (sign-in required, sorry, no free samples)</p>
       <p>TESSERACT is an estimator: before each CPI, NFP and PPI release it builds an estimate of the number from public data, locks the estimate before the data drops, and then grades itself on the result. Did the estimate call it, or was it just vibes? Every figure shows its rounding rule and its source, so nothing gets pulled out of a hat. I built the backend, the frontend and the deploy, which means I am also the person it pages when something wobbles.</p>
       <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li><li>OIDC</li></ul>
 
       <h4>How the Data Gets Normalized (Docling)</h4>
-      <p>Inputs arrive in every shape imaginable: JSON feeds, RSS, HTML tables, spreadsheets and the occasional PDF that looks like it was typeset in another century. Before any of it gets near an estimate, it is normalized into clean, typed rows. One reader per source does the job, and <a href="https://github.com/docling-project/docling">Docling</a>, an open-source document converter that I run on my own CPU container, reads the very same payload as an independent second opinion.</p>
+      <p>Inputs arrive in every shape imaginable: JSON feeds, RSS, HTML tables, spreadsheets and the occasional PDF that looks like it was typeset in another century. Before any of it gets near an estimate, it is normalized into clean, typed rows. One reader per source does the job, and <a href="https://github.com/docling-project/docling" target="_blank" rel="noopener noreferrer">Docling</a>, an open-source document converter that I run on my own CPU container, reads the very same payload as an independent second opinion.</p>
       <figure class="plot" style="margin:10px 0"><svg viewBox="0 0 780 150" role="img" aria-label="Left to right: the publisher payload is stored as original bytes, then read by the direct reader and by Docling in parallel, compared, and turned into clean rows." class="lr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><rect x="0" y="52" width="128" height="46" rx="8" class="node"/><text x="64.0" y="73" text-anchor="middle" class="nt">Publisher</text><text x="64.0" y="89" text-anchor="middle" class="ns">Payload</text><path d="M128 75 L160 75" class="edge" marker-end="url(#ah)"/><rect x="160" y="52" width="138" height="46" rx="8" class="node"/><text x="229.0" y="73" text-anchor="middle" class="nt">Original Bytes</text><text x="229.0" y="89" text-anchor="middle" class="ns">Stored as Evidence</text><path d="M298 75 L326 36" class="edge" marker-end="url(#ah)"/><path d="M298 75 L326 114" class="edge" marker-end="url(#ah)"/><rect x="326" y="13" width="150" height="46" rx="8" class="node"/><text x="401.0" y="34" text-anchor="middle" class="nt">Direct Reader</text><text x="401.0" y="50" text-anchor="middle" class="ns">One per Source</text><rect x="326" y="91" width="150" height="46" rx="8" class="node"/><text x="401.0" y="112" text-anchor="middle" class="nt">Docling</text><text x="401.0" y="128" text-anchor="middle" class="ns">Self-Hosted, CPU</text><path d="M476 36 L508 75" class="edge" marker-end="url(#ah)"/><path d="M476 114 L508 75" class="edge" marker-end="url(#ah)"/><rect x="508" y="52" width="120" height="46" rx="8" class="node"/><text x="568.0" y="79" text-anchor="middle" class="nt">Compare</text><path d="M628 75 L660 75" class="edge" marker-end="url(#ah)"/><rect x="660" y="52" width="120" height="46" rx="8" class="node"/><text x="720.0" y="73" text-anchor="middle" class="nt">Clean Rows</text><text x="720.0" y="89" text-anchor="middle" class="ns">Typed</text></svg></figure>
       <ul class="plain">
         <li><strong>Same Numbers:</strong> the reading is confirmed.</li>
@@ -412,7 +412,7 @@
   <details class="card">
     <summary class="yr"><span class="year">2025</span><span class="head"><span class="title">Building Automation over Modbus TCP/IP</span> <span class="sub">R&amp;D at Graha Niaga Tatautama, where the building talks back</span></span></summary>
     <div class="detail">
-      <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/">grahaniaga.co.id</a></p>
+      <p class="meta">Graha Niaga Tatautama office building · <a href="https://www.grahaniaga.co.id/" target="_blank" rel="noopener noreferrer">grahaniaga.co.id</a></p>
       <p>An R&amp;D project, and the middleware behind it, that connects a tenant CRM's REST APIs to the building's automation system, so a tenant's request can reach the building's controls without a human playing telephone in between. Built with Django, talking Modbus TCP/IP to the building's controllers. It has been qualified and tested in the actual building, so it works in the real world and not only on my laptop.</p>
       <figure class="plot" style="margin:10px 0"><svg viewBox="0 0 780 90" role="img" aria-label="Left to right: a tenant's request in the CRM goes over the CRM's REST API to the Django middleware, which sends it over Modbus TCP/IP to the building's automation controls." class="lr"><defs><marker id="ah-ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker></defs><g class="st" style="--i:0"><rect x="0" y="17" width="170" height="56" rx="8" class="node"/><text x="85" y="41" text-anchor="middle" class="nt">Tenant CRM</text><text x="85" y="58" text-anchor="middle" class="ns">A Tenant's Request</text></g><g class="st" style="--i:1"><path d="M170 45 L305 45" class="edge go" pathLength="1" marker-end="url(#ah-ba)"/><text x="237.5" y="37" text-anchor="middle" class="el">REST API</text></g><g class="st" style="--i:2"><rect x="305" y="17" width="170" height="56" rx="8" class="node"/><text x="390" y="41" text-anchor="middle" class="nt">Middleware</text><text x="390" y="58" text-anchor="middle" class="ns">Django</text></g><g class="st" style="--i:3"><path d="M475 45 L610 45" class="edge go" pathLength="1" marker-end="url(#ah-ba)"/><text x="542.5" y="37" text-anchor="middle" class="el">Modbus TCP/IP</text></g><g class="st" style="--i:4"><rect x="610" y="17" width="170" height="56" rx="8" class="node"/><text x="695" y="41" text-anchor="middle" class="nt">Building Controls</text><text x="695" y="58" text-anchor="middle" class="ns">Automation System</text></g></svg></figure>
       <ul class="tags"><li>Python</li><li>Django</li><li>Modbus TCP/IP</li><li>Building Automation</li><li>CRM Integration</li></ul>
@@ -421,7 +421,7 @@
   <details class="card">
     <summary class="yr"><span class="year">2025</span><span class="head"><span class="title">Modbus Middleware</span> <span class="sub">Holding registers over HTTP, for people who would rather not speak Modbus</span></span></summary>
     <div class="detail">
-      <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register">github.com/denzueee/modbus-middleware-holding-register</a></p>
+      <p class="meta">Open source · <a href="https://github.com/denzueee/modbus-middleware-holding-register" target="_blank" rel="noopener noreferrer">github.com/denzueee/modbus-middleware-holding-register</a></p>
       <p>A small Django REST service that puts a Modbus TCP device behind two HTTP endpoints. A web app can read and write holding registers, and even single bits inside them, without learning Modbus. You are welcome, web apps.</p>
       <ul class="tags"><li>Python</li><li>Django</li><li>Django REST Framework</li><li>PyModbusTCP</li></ul>
       <h4>How It Works</h4>
@@ -453,7 +453,7 @@ POST /modbus/api/write_holding_register</pre>
   <details class="card">
     <summary class="yr"><span class="year">2023 to now</span><span class="head"><span class="title">Ultima</span> <span class="sub">The whole customer portal, not just one corner</span></span></summary>
     <div class="detail">
-      <p class="meta"><a href="https://ultima.lintasarta.co.id">ultima.lintasarta.co.id</a></p>
+      <p class="meta"><a href="https://ultima.lintasarta.co.id" target="_blank" rel="noopener noreferrer">ultima.lintasarta.co.id</a></p>
       <p>Ultima is Lintasarta's customer self-service portal, and I have had my hands in more than one corner of it: incident and service ticketing, network performance and SLA reporting, billing, and role-based user and account management.</p>
       <ul class="plain">
         <li><strong>Bandwidth on Demand (BwOD):</strong> the upgrade request workflow, a status and health dashboard, role-based access control, and real-time WebSocket notifications. Behind it sits a service that sets the limits, checks who is eligible, and upgrades or downgrades bandwidth on a schedule, with email and push notifications. Like a very polite robot butler for your internet speed.</li>
@@ -485,7 +485,7 @@ POST /modbus/api/write_holding_register</pre>
   <details class="card">
     <summary class="yr"><span class="year">2026</span><span class="head"><span class="title">Spellcaster Engine</span> <span class="sub">API, web and launcher plumbing</span></span></summary>
     <div class="detail">
-      <p class="meta">Live at <a href="https://spellcasterdsp.com">spellcasterdsp.com</a>. The repos are private, so no code links. Here is the short version of what I did in there.</p>
+      <p class="meta">Live at <a href="https://spellcasterdsp.com" target="_blank" rel="noopener noreferrer">spellcasterdsp.com</a>. The repos are private, so no code links. Here is the short version of what I did in there.</p>
       <ul class="plain"><li><strong>SCE API:</strong> release by tag and deploy to the server, the CI gate on a self-hosted runner, the API moved to its own host without the <code>/api</code> prefix, and switches for editing the catalog and licenses outside local.</li><li><strong>SCE App:</strong> publish and deploy the web by release tag, and call the API on its new host.</li><li><strong>SCE Launcher:</strong> followed the new API paths.</li></ul>
       <ul class="tags"><li>Rust</li><li>TypeScript</li><li>Docker</li><li>GitHub Actions</li></ul>
     </div>
@@ -553,7 +553,7 @@ POST /modbus/api/write_holding_register</pre>
   </ul>
 
   <footer>
-    <p>The source of this page lives at <a href="https://github.com/denzueee/denzueee.github.io">github.com/denzueee/denzueee.github.io</a>.</p>
+    <p>The source of this page lives at <a href="https://github.com/denzueee/denzueee.github.io" target="_blank" rel="noopener noreferrer">github.com/denzueee/denzueee.github.io</a>.</p>
   </footer>
 </main>
 <script>
@@ -601,6 +601,6 @@ POST /modbus/api/write_holding_register</pre>
   progress();
 })();
 </script>
-<script type="module" src="assets/scene.js?v=0e48708599"></script>
+<script type="module" src="assets/scene.js?v=f5506c476a"></script>
 </body>
 </html>
